@@ -1,0 +1,9 @@
+{
+  "name": "smart-task-manager-standalone",
+  "version": "1.0.0",
+  "description": "Standalone server for Smart Task Manager",
+  "main": "standalone/server.js",
+  "scripts": { "start": "node standalone/server.js" },
+  "dependencies": { "express": "^4.18.2" },
+  "license": "MIT"
+}

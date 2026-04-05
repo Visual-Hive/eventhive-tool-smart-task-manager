@@ -1,0 +1,35 @@
+# Smart Task Manager — AI Coding Context
+
+## What This Is
+A personal/team task management tool with staleness tracking, cognitive load tags, a parking lot, blocking relationships, milestone-based project readiness, and AI-powered focus recommendations. Single-file vanilla JS/HTML/CSS application.
+
+## Architecture
+- **Single file:** `tool.html` contains all HTML, CSS, and JavaScript
+- **No framework:** Vanilla JS with DOM manipulation
+- **State management:** Single `state` object with `persistState()` after every mutation
+- **Storage:** DataService abstraction — HostedService (API) → IndexedDBService → LocalStorageService fallback
+
+## Data Model
+- `state.categories[]` — Project groupings (sidebar items)
+- `state.todos[]` — Task records with priority, urgency, effort, blocking, staleness
+- `state.products[]` — Products with milestones[], features[], importance
+- `state.settings` — Staleness thresholds, preferences
+
+## Key Patterns
+- Staleness: computed from `lastTouchedAt` vs `Date.now()` (fresh/amber/red)
+- Feature status: auto-computed from linked task completion
+- Milestone progress: derived from feature completion within milestone
+- AI Focus: Anthropic API with `anthropic-dangerous-direct-browser-access` header, key in memory only
+- localStorage key: `eventhive_taskmanager`
+
+## Conventions
+- All IDs: `crypto.randomUUID()` or fallback
+- Dates: ISO 8601 strings
+- No external dependencies in tool.html
+- Responsive: grid layout collapses at 768px
+
+## DO NOT
+- Do NOT add external CDN dependencies to tool.html
+- Do NOT change the localStorage key — existing user data must survive
+- Do NOT add a build step — tool.html must remain a single file
+- Do NOT include EventHive platform code (SvelteKit, Drizzle, etc.)

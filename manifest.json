@@ -1,0 +1,143 @@
+{
+    "slug": "smart-task-manager",
+    "name": "Smart Task Manager",
+    "version": "1.0.0",
+    "is_published": true,
+    "description": "AI-powered task management with staleness tracking, cognitive load awareness, blocking dependencies, a parking lot for deferred work, and a product readiness dashboard. Designed for busy professionals who need clarity on what to do next.",
+    "category": "operations",
+    "difficulty": "intermediate",
+    "requires_backend": true,
+    "author": "Visual Hive",
+    "source_repo": "https://github.com/Visual-Hive/eventhive-tool-smart-task-manager",
+    "tool_file": "tool.html",
+    "thumbnail": "thumbnail.png",
+    "backend_config": {
+        "resources": ["taskmanager_state"]
+    },
+    "config_schema": {
+        "sections": [
+            {
+                "id": "branding",
+                "title": "Branding",
+                "description": "Customise to match your company or personal brand.",
+                "fields": [
+                    {
+                        "id": "companyName",
+                        "type": "text",
+                        "label": "Company / Organisation Name",
+                        "placeholder": "e.g. Visual Hive",
+                        "required": true,
+                        "default": "My Company"
+                    },
+                    {
+                        "id": "primaryColor",
+                        "type": "color",
+                        "label": "Primary Brand Colour",
+                        "default": "#6366f1"
+                    },
+                    {
+                        "id": "logoUrl",
+                        "type": "url",
+                        "label": "Logo URL",
+                        "description": "Optional. Displayed in the header.",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "staleness",
+                "title": "Staleness Thresholds",
+                "description": "Configure when tasks show amber and red staleness warnings. Only active tasks are affected.",
+                "fields": [
+                    {
+                        "id": "freshHours",
+                        "type": "number",
+                        "label": "Fresh threshold (hours)",
+                        "description": "Tasks touched within this many hours show as fresh (green). Default: 48 hours.",
+                        "min": 1,
+                        "max": 720,
+                        "default": 48
+                    },
+                    {
+                        "id": "staleHours",
+                        "type": "number",
+                        "label": "Stale threshold (hours)",
+                        "description": "Tasks not touched for this many hours show as stale (red). Between fresh and stale is amber. Default: 120 hours (5 days).",
+                        "min": 2,
+                        "max": 2160,
+                        "default": 120
+                    }
+                ]
+            },
+            {
+                "id": "defaults",
+                "title": "Default Values",
+                "description": "Defaults applied when creating new tasks.",
+                "fields": [
+                    {
+                        "id": "defaultPriority",
+                        "type": "select",
+                        "label": "Default Priority",
+                        "options": [
+                            { "label": "Critical", "value": "critical" },
+                            { "label": "High", "value": "high" },
+                            { "label": "Medium", "value": "medium" },
+                            { "label": "Low", "value": "low" }
+                        ],
+                        "default": "medium"
+                    },
+                    {
+                        "id": "defaultUrgency",
+                        "type": "select",
+                        "label": "Default Urgency",
+                        "options": [
+                            { "label": "Now", "value": "now" },
+                            { "label": "Soon", "value": "soon" },
+                            { "label": "Later", "value": "later" },
+                            { "label": "Someday", "value": "someday" }
+                        ],
+                        "default": "soon"
+                    },
+                    {
+                        "id": "defaultEffort",
+                        "type": "select",
+                        "label": "Default Effort Level",
+                        "options": [
+                            { "label": "Deep Work (focused, 1hr+)", "value": "deep_work" },
+                            { "label": "Quick Win (under 30min)", "value": "quick_win" },
+                            { "label": "Admin (routine, low-energy)", "value": "admin" }
+                        ],
+                        "default": "admin"
+                    },
+                    {
+                        "id": "weeklyReviewDay",
+                        "type": "select",
+                        "label": "Weekly Review Day",
+                        "description": "The tool will prompt you to review stale and parked tasks on this day.",
+                        "options": [
+                            { "label": "Monday", "value": "monday" },
+                            { "label": "Tuesday", "value": "tuesday" },
+                            { "label": "Wednesday", "value": "wednesday" },
+                            { "label": "Thursday", "value": "thursday" },
+                            { "label": "Friday", "value": "friday" },
+                            { "label": "Saturday", "value": "saturday" },
+                            { "label": "Sunday", "value": "sunday" }
+                        ],
+                        "default": "sunday"
+                    }
+                ]
+            }
+        ]
+    },
+    "default_config": {
+        "companyName": "My Company",
+        "primaryColor": "#6366f1",
+        "logoUrl": "",
+        "freshHours": 48,
+        "staleHours": 120,
+        "defaultPriority": "medium",
+        "defaultUrgency": "soon",
+        "defaultEffort": "admin",
+        "weeklyReviewDay": "sunday"
+    }
+}
